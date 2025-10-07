@@ -1,9 +1,12 @@
+import Header from "@/components/header";
 import { Button } from "@/components/ui/button";
+import Hero from "@/components/hero";
 
 export default function Home() {
   return (
     <div>
-      <Button>Note it</Button>
+      <Header />
+      <Hero />
     </div>
   );
 }
