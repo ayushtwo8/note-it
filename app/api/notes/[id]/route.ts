@@ -14,9 +14,10 @@ const updateNoteSchema = z.object({
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const noteId = params.id;
+
+  const { id } = await params;
   const session = await getServerSession(authOptions);
 
   if (!session?.user) {
@@ -29,7 +30,7 @@ export async function PUT(
 
     const updatedNote = await prisma.note.update({
       where: {
-        id: noteId,
+        id,
       },
       data: {
         title,
@@ -49,9 +50,9 @@ export async function PUT(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const noteId = params.id;
+  const {id} = await params;
   const session = await getServerSession(authOptions);
 
   if (!session?.user) {
@@ -61,7 +62,7 @@ export async function DELETE(
   try {
     const deleteNote = await prisma.note.delete({
       where: {
-        id: noteId,
+        id: id,
       },
     });
 
